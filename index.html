@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard BID Negociações 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .status-em-definicao { background-color: #fef3c7; color: #92400e; }
+        .status-definido { background-color: #d1fae5; color: #065f46; }
+        .status-despriorizado { background-color: #f3f4f6; color: #374151; }
+        .status-novo { background-color: #dbeafe; color: #1e40af; }
+        
+        select {
+            appearance: none;
+            padding-right: 2rem;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='C19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 1.5em 1.5em;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center border-b pb-6">
+            <div>
+                <h1 class="text-3xl font-bold text-red-600">BID - Negociações 2026</h1>
+                <p class="text-gray-600">Visão Executiva de Impacto EBITDA e Retenção</p>
+            </div>
+            <div class="mt-4 md:mt-0 text-right">
+                <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Prazo Geral: 30/04</span>
+                <div class="text-2xl font-bold text-gray-800">Saving Est. R$ 105k/ano</div>
+            </div>
+        </header>
+
+        <!-- Seção: Saúde Estratégica -->
+        <section class="mb-10">
+            <h2 class="text-xl font-bold mb-4 flex items-center">
+                <span class="bg-red-600 w-2 h-6 mr-2 rounded-full"></span>
+                Saúde Estratégica (War Room)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Pipo Saúde -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold">Pipo Saúde</h3>
+                            <select onchange="updateStatusStyle(this)" class="status-em-definicao text-xs font-bold py-1 px-3 rounded-full border-none cursor-pointer">
+                                <option value="em-definicao" selected>EM DEFINIÇÃO</option>
+                                <option value="definido">DEFINIDO</option>
+                                <option value="despriorizado">DESPRIORIZADO</option>
+                                <option value="novo">NOVO</option>
+                            </select>
+                        </div>
+                        <ul class="text-sm text-gray-600 space-y-1 mb-4">
+                            <li>• <strong>Escopo:</strong> 12.000 vidas (Bradesco + CNU).</li>
+                            <li>• <strong>Modelo:</strong> Migração para pós-pagamento estratégico.</li>
+                            <li>• <strong>Ação:</strong> Análise de viabilidade (25 dias) e diagnóstico de sinistro.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Alice -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold">Alice (Piloto)</h3>
+                            <select onchange="updateStatusStyle(this)" class="status-em-definicao text-xs font-bold py-1 px-3 rounded-full border-none cursor-pointer">
+                                <option value="em-definicao" selected>EM DEFINIÇÃO</option>
+                                <option value="definido">DEFINIDO</option>
+                                <option value="despriorizado">DESPRIORIZADO</option>
+                                <option value="novo">NOVO</option>
+                            </select>
+                        </div>
+                        <ul class="text-sm text-gray-600 space-y-1 mb-4">
+                            <li>• <strong>Escopo:</strong> 307 beneficiários (99 titulares).</li>
+                            <li>• <strong>Valor:</strong> Reajuste pelo IPCA (sustentabilidade do budget).</li>
+                            <li>• <strong>Ação:</strong> Aprovação imediata para início do piloto de 6-12 meses.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção: Previdência e Benefícios Atuais -->
+        <section class="mb-10">
+            <h2 class="text-xl font-bold mb-4 flex items-center">
+                <span class="bg-gray-800 w-2 h-6 mr-2 rounded-full"></span>
+                Previdência e Manutenção
+            </h2>
+            <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-gray-100">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-gray-50 border-b">
+                            <th class="px-6 py-4 text-sm font-semibold">Benefício</th>
+                            <th class="px-6 py-4 text-sm font-semibold">Status</th>
+                            <th class="px-6 py-4 text-sm font-semibold">Impacto / Recomendação</th>
+                            <th class="px-6 py-4 text-sm font-semibold">Próxima Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <!-- Previdência Stay -->
+                        <tr>
+                            <td class="px-6 py-4 font-bold text-gray-800">Previdência (Stay)</td>
+                            <td class="px-6 py-4">
+                                <select onchange="updateStatusStyle(this)" class="status-em-definicao text-xs font-bold py-1 px-3 rounded-full border-none cursor-pointer">
+                                    <option value="em-definicao" selected>EM DEFINIÇÃO</option>
+                                    <option value="definido">DEFINIDO</option>
+                                    <option value="despriorizado">DESPRIORIZADO</option>
+                                    <option value="novo">NOVO</option>
+                                </select>
+                            </td>
+                            <td class="px-6 py-4 text-sm">Saving R$ 105k/ano. Matching 50% + Vesting 3 anos.</td>
+                            <td class="px-6 py-4 text-sm text-red-600 font-semibold italic">Go/No-Go jurídico-financeiro</td>
+                        </tr>
+                        <!-- Seguro Vida Zurich -->
+                        <tr>
+                            <td class="px-6 py-4 font-bold text-gray-800">Seguro Vida (Zurich)</td>
+                            <td class="px-6 py-4">
+                                <select onchange="updateStatusStyle(this)" class="status-definido text-xs font-bold py-1 px-3 rounded-full border-none cursor-pointer">
+                                    <option value="em-definicao">EM DEFINIÇÃO</option>
+                                    <option value="definido" selected>DEFINIDO</option>
+                                    <option value="despriorizado">DESPRIORIZADO</option>
+                                    <option value="novo">NOVO</option>
+                                </select>
+                            </td>
+                            <td class="px-6 py-4 text-sm">Manter Zurich. Sinistralidade 78,2% (Estável).</td>
+                            <td class="px-6 py-4 text-sm">Upgrade DPS e Auxílio Funeral Pais.</td>
+                        </tr>
+                        <!-- Plano Pet -->
+                        <tr>
+                            <td class="px-6 py-4 font-bold text-gray-800">Plano Pet (Meu Pet)</td>
+                            <td class="px-6 py-4">
+                                <select onchange="updateStatusStyle(this)" class="status-definido text-xs font-bold py-1 px-3 rounded-full border-none cursor-pointer">
+                                    <option value="em-definicao">EM DEFINIÇÃO</option>
+                                    <option value="definido" selected>DEFINIDO</option>
+                                    <option value="despriorizado">DESPRIORIZADO</option>
+                                    <option value="novo">NOVO</option>
+                                </select>
+                            </td>
+                            <td class="px-6 py-4 text-sm">Economia ~50%. Cobertura Nacional 100%.</td>
+                            <td class="px-6 py-4 text-sm">Ativação sem carência imediata.</td>
+                        </tr>
+                        <!-- PBM Vidalink -->
+                        <tr>
+                            <td class="px-6 py-4 font-bold text-gray-800">PBM (Vidalink)</td>
+                            <td class="px-6 py-4">
+                                <select onchange="updateStatusStyle(this)" class="status-definido text-xs font-bold py-1 px-3 rounded-full border-none cursor-pointer">
+                                    <option value="em-definicao">EM DEFINIÇÃO</option>
+                                    <option value="definido" selected>DEFINIDO</option>
+                                    <option value="despriorizado">DESPRIORIZADO</option>
+                                    <option value="novo">NOVO</option>
+                                </select>
+                            </td>
+                            <td class="px-6 py-4 text-sm">Melhor custo-benefício. Rede 98,8%.</td>
+                            <td class="px-6 py-4 text-sm">Integração Healthbit (iDoc + PBM).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Seção: Academia e Novos -->
+        <section class="mb-10">
+            <h2 class="text-xl font-bold mb-4 flex items-center">
+                <span class="bg-blue-600 w-2 h-6 mr-2 rounded-full"></span>
+                Parcerias e Novos Benefícios
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- TotalPass -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-lg font-bold">TotalPass</h3>
+                        <select onchange="updateStatusStyle(this)" class="status-em-definicao text-xs font-bold py-1 px-3 rounded-full border-none cursor-pointer">
+                            <option value="em-definicao" selected>EM DEFINIÇÃO</option>
+                            <option value="definido">DEFINIDO</option>
+                            <option value="despriorizado">DESPRIORIZADO</option>
+                            <option value="novo">NOVO</option>
+                        </select>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2 font-semibold">Negociação de Fee:</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Proposta iFood: 12 meses de isenção de fee (atualmente R$ 1,99).</li>
+                        <li>• Paridade com Wellhub após isenção.</li>
+                    </ul>
+                </div>
+
+                <!-- Avus -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-lg font-bold">Avus (Cartão Saúde)</h3>
+                        <select onchange="updateStatusStyle(this)" class="status-novo text-xs font-bold py-1 px-3 rounded-full border-none cursor-pointer">
+                            <option value="em-definicao">EM DEFINIÇÃO</option>
+                            <option value="definido">DEFINIDO</option>
+                            <option value="despriorizado">DESPRIORIZADO</option>
+                            <option value="novo" selected>NOVO</option>
+                        </select>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2 font-semibold">Saúde Complementar:</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Foco em dependentes e saúde democrática.</li>
+                        <li>• Telemedicina 24h e descontos em exames (60%).</li>
+                        <li>• Planos Individual (R$ 29,90) e Família (R$ 49,90).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resumo de Próximos Passos -->
+        <footer class="bg-gray-800 text-white p-6 rounded-xl mt-8">
+            <h3 class="text-lg font-bold mb-4">Ações Críticas para 30/04</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="border-l-2 border-red-500 pl-4">
+                    <p class="text-xs text-gray-400 uppercase">Saúde</p>
+                    <p class="text-sm">Envio de dados de saúde para Pipo/Alice e definição de cronogramas.</p>
+                </div>
+                <div class="border-l-2 border-blue-400 pl-4">
+                    <p class="text-xs text-gray-400 uppercase">Previdência</p>
+                    <p class="text-sm">Aprovação das opções de matching e parecer jurídico final.</p>
+                </div>
+                <div class="border-l-2 border-green-500 pl-4">
+                    <p class="text-xs text-gray-400 uppercase">Fixos</p>
+                    <p class="text-sm">Formalização da renovação Zurich e fechamento do fee TotalPass.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function updateStatusStyle(select) {
+            const status = select.value;
+            // Remover classes antigas
+            select.classList.remove('status-em-definicao', 'status-definido', 'status-despriorizado', 'status-novo');
+            
+            // Adicionar nova classe
+            select.classList.add(`status-${status}`);
+        }
+    </script>
+</body>
+</html>
